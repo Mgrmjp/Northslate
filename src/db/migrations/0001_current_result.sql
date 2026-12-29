@@ -1,0 +1,1 @@
+ALTER TABLE "games" ADD CONSTRAINT "current_game_result" FOREIGN KEY ("id","result_revision") REFERENCES "public"."game_versions"("game_id","revision") ON DELETE no action ON UPDATE no action;

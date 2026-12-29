@@ -1,0 +1,99 @@
+html.dark {
+  color-scheme: dark;
+  background-color: var(--paper);
+
+  /* Surfaces: deep cool charcoal with deliberate editorial separation */
+  --paper: #0c0e11;
+  --surface: #13161b;
+  --surface-hover: #181c22;
+  --raised: #1c2128;
+  --line: #232932;
+  --line-strong: #313945;
+
+  /* Typography & Ink */
+  --ink: #f2efe8;
+  --secondary: #c9cfd6;
+  --muted: #8b95a3;
+  --accent: #d8c38a;
+  --lime: var(--accent);
+
+  /* Semantic result states */
+  --win: #47be80;
+  --loss: #df6b73;
+  --otl: #dfb05c;
+  --tie: #3a4350;
+
+  --display: 'Anybody Variable', sans-serif;
+  --body: 'Schibsted Grotesk Variable', sans-serif;
+
+  /* Spacing scale */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Motion */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --t-fast: 160ms;
+  --t-base: 220ms;
+
+  /* Element Plus overrides */
+  --el-font-family: var(--body);
+  --el-font-weight-primary: 600;
+  --el-border-radius-base: 0;
+  --el-border-radius-small: 0;
+  --el-component-size: 36px;
+  --el-bg-color-page: var(--paper);
+  --el-bg-color: var(--surface);
+  --el-bg-color-overlay: var(--raised);
+  --el-fill-color: var(--raised);
+  --el-fill-color-light: var(--surface-hover);
+  --el-fill-color-blank: var(--surface);
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line);
+  --el-border-color-lighter: var(--line);
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--secondary);
+  --el-text-color-secondary: var(--muted);
+  --el-color-primary: var(--accent);
+  --el-color-primary-rgb: 216, 195, 138;
+  --el-color-primary-light-3: color-mix(in srgb, var(--accent) 70%, var(--surface));
+  --el-color-primary-light-5: color-mix(in srgb, var(--accent) 50%, var(--surface));
+  --el-color-primary-light-7: color-mix(in srgb, var(--accent) 30%, var(--surface));
+  --el-color-primary-light-8: color-mix(in srgb, var(--accent) 20%, var(--surface));
+  --el-color-primary-light-9: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  --el-color-primary-dark-2: color-mix(in srgb, var(--accent) 80%, white);
+}
+
+/* Selective team colors */
+.nhl { --color: #4dc489; --back: #082b23 }
+.nba { --color: #5eb0f5; --back: #0e2444 }
+.nfl { --color: #b88ef2; --back: #24153d }
+.pwhl { --color: #82d4ec; --back: #1c1230 }
+
+html .el-button:not(.el-button--small, .el-button--large) { height: var(--el-component-size) }
+html .el-button {
+  font-family: var(--body);
+  font-weight: 600;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+html .el-button--primary:not(.is-text, .is-link, .is-plain) {
+  --el-button-text-color: var(--paper);
+  --el-button-hover-text-color: var(--paper);
+  --el-button-active-text-color: var(--paper);
+}
+html .el-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+html :is(.el-date-table, .el-month-table, .el-year-table) td.current:not(.disabled) .el-date-table-cell__text {
+  color: var(--paper);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

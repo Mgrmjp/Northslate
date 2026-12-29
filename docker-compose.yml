@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: northslate
+      POSTGRES_PASSWORD: northslate
+      POSTGRES_DB: northslate
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U northslate -d northslate"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  db-fixture:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: northslate
+      POSTGRES_PASSWORD: northslate
+      POSTGRES_DB: northslate_fixture
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-fixture-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U northslate -d northslate_fixture"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:
+  db-fixture-data:

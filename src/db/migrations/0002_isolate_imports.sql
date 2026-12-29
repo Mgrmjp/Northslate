@@ -1,0 +1,1 @@
+ALTER TABLE "imports" ADD CONSTRAINT "import_database" CHECK (("imports"."mode" = 'fixture') = (current_database() = 'northslate_fixture'));
